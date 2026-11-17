@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php product.php
 
 $params = http_build_query([
-    'query' => 'https://www.cdiscount.com/informatique/ordinateurs-pc-portables/acemagic-pc-portables-gaming/f-1070992-aaaph06865.html',
+    'query' => 'https://www.cdiscount.com/dp.aspx?sku=geb3283981070560',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/cdiscount/product?' . $params);

@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/cdiscount/product")
-uri.query = URI.encode_www_form('query' => 'https://www.cdiscount.com/informatique/ordinateurs-pc-portables/acemagic-pc-portables-gaming/f-1070992-aaaph06865.html')
+uri.query = URI.encode_www_form('query' => 'https://www.cdiscount.com/dp.aspx?sku=geb3283981070560')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

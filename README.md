@@ -58,7 +58,9 @@ Extract full product details from a Cdiscount product page, including price, sel
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full Cdiscount product page URL. |
+| `query` | string | ✅ | Cdiscount product page URL, a `dp.aspx?sku=` URL, or the sku itself. |
+| `name` | string | — | Short product name used in the Cdiscount sku, such as geb. Sent with ean. |
+| `ean` | string | — | EAN barcode. With name, the scraper calls https://www.cdiscount.com/dp.aspx?sku={name}{ean}. |
 
 ### Python example
 
@@ -71,7 +73,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/cdiscount/product",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.cdiscount.com/informatique/ordinateurs-pc-portables/acemagic-pc-portables-gaming/f-1070992-aaaph06865.html",
+        "query": "https://www.cdiscount.com/dp.aspx?sku=geb3283981070560",
     },
     timeout=120,
 )
@@ -122,7 +124,7 @@ type CdiscountProduct = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.cdiscount.com/informatique/ordinateurs-pc-portables/acemagic-pc-portables-gaming/f-1070992-aaaph06865.html",
+  "query": "https://www.cdiscount.com/dp.aspx?sku=geb3283981070560",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/cdiscount/product?${params}`, {
@@ -143,7 +145,7 @@ POST https://api.piloterr.com/v2/cdiscount/product
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.cdiscount.com/informatique/ordinateurs-pc-portables/acemagic-pc-portables-gaming/f-1070992-aaaph06865.html"}
+{"query": "https://www.cdiscount.com/dp.aspx?sku=geb3283981070560"}
 ```
 </details>
 
@@ -648,12 +650,12 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Jobs Scraper API](https://github.com/piloterr/jobs-scraper)
 - [About You Scraper API](https://github.com/piloterr/aboutyou-scraper)
 - [Action Scraper API](https://github.com/piloterr/action-scraper)
 - [Aldi Scraper API](https://github.com/piloterr/aldi-scraper)
 - [Alibaba Scraper API](https://github.com/piloterr/alibaba-scraper)
 - [AliExpress Scraper API](https://github.com/piloterr/aliexpress-scraper)
-- [Allegro Scraper API](https://github.com/piloterr/allegro-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support

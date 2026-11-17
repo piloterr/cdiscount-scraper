@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://www.cdiscount.com/informatique/ordinateurs-pc-portables/acemagic-pc-portables-gaming/f-1070992-aaaph06865.html");
+    "query=" + Uri.EscapeDataString("https://www.cdiscount.com/dp.aspx?sku=geb3283981070560");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/cdiscount/product?" + query);
 var body = await response.Content.ReadAsStringAsync();
