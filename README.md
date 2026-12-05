@@ -222,7 +222,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `other_offers.total_offers` | integer |  |
 | `other_offers.lowest_price_new` | number |  |
 | `other_offers.new_offers_count` | integer |  |
-| `other_offers.lowest_price_used` | object |  |
+| `other_offers.lowest_price_used` | null |  |
 
 ## Cdiscount Product Offer API
 
