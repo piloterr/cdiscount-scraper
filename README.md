@@ -16,9 +16,9 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Cdiscount Product API](#cdiscount-product-api) | `/v2/cdiscount/product` | 2 | Extract full product details from a Cdiscount product page, including price, seller, ratings, specifications, and offers. |
-| [Cdiscount Product Offer API](#cdiscount-product-offer-api) | `/v2/cdiscount/product/offer` | 2 | Retrieve all marketplace seller offers for a Cdiscount product, including prices, seller ratings, shipping costs, and availability. |
-| [Cdiscount Search API](#cdiscount-search-api) | `/v2/cdiscount/search` | 2 | Extract product listings from Cdiscount search results or category pages for market intelligence and competitive analysis. |
+| [Cdiscount Product API](#cdiscount-product-api) | `/v2/cdiscount/product` | 200 | Extract full product details from a Cdiscount product page, including price, seller, ratings, specifications, and offers. |
+| [Cdiscount Product Offer API](#cdiscount-product-offer-api) | `/v2/cdiscount/product/offer` | 200 | Retrieve all marketplace seller offers for a Cdiscount product, including prices, seller ratings, shipping costs, and availability. |
+| [Cdiscount Search API](#cdiscount-search-api) | `/v2/cdiscount/search` | 200 | Extract product listings from Cdiscount search results or category pages for market intelligence and competitive analysis. |
 
 ## Table of contents
 
@@ -52,7 +52,7 @@ pip install requests        # Python
 
 Extract full product details from a Cdiscount product page, including price, seller, ratings, specifications, and offers.
 
-`GET | POST https://api.piloterr.com/v2/cdiscount/product` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/cdiscount/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -228,7 +228,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Retrieve all marketplace seller offers for a Cdiscount product, including prices, seller ratings, shipping costs, and availability.
 
-`GET | POST https://api.piloterr.com/v2/cdiscount/product/offer` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/cdiscount/product/offer` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -366,7 +366,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Extract product listings from Cdiscount search results or category pages for market intelligence and competitive analysis.
 
-`GET | POST https://api.piloterr.com/v2/cdiscount/search` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/cdiscount/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -622,7 +622,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/cdiscount/product` **2**, `/v2/cdiscount/product/offer` **2**, `/v2/cdiscount/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/cdiscount/product` **200**, `/v2/cdiscount/product/offer` **200**, `/v2/cdiscount/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Cdiscount API return?
 
