@@ -1,24 +1,24 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Cdiscount Scraper API by Piloterr – scrape Cdiscount data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cdiscount-scraper"><img src="images/banner.png" alt="Cdiscount Scraper API by Piloterr – scrape Cdiscount data as JSON" width="100%"></a>
 </p>
 
 # Cdiscount Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=cdiscount-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Cdiscount Scraper API** lets you extract public data from Cdiscount as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Cdiscount Product API** — Extract full product details from a Cdiscount product page, including price, seller, ratings, specifications, and offers.
-- **Cdiscount Product Offer API** — Retrieve all marketplace seller offers for a Cdiscount product, including prices, seller ratings, shipping costs, and availability.
-- **Cdiscount Search API** — Extract product listings from Cdiscount search results or category pages for market intelligence and competitive analysis.
+- **Cdiscount Product API** — Returns a Cdiscount product page as JSON from its URL or sku: title, brand, EAN, price, seller, rating, images and other offers.
+- **Cdiscount Product Offer API** — Lists the seller offers of a Cdiscount offers page: price, condition, shipping cost, delivery and seller rating, to compare sellers.
+- **Cdiscount Search API** — Returns the products of a Cdiscount results page from its URL or a keyword, with price, seller, rating and pagination.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Cdiscount Product API](#cdiscount-product-api) | `/v2/cdiscount/product` | 200 | Extract full product details from a Cdiscount product page, including price, seller, ratings, specifications, and offers. |
-| [Cdiscount Product Offer API](#cdiscount-product-offer-api) | `/v2/cdiscount/product/offer` | 200 | Retrieve all marketplace seller offers for a Cdiscount product, including prices, seller ratings, shipping costs, and availability. |
-| [Cdiscount Search API](#cdiscount-search-api) | `/v2/cdiscount/search` | 200 | Extract product listings from Cdiscount search results or category pages for market intelligence and competitive analysis. |
+| [Cdiscount Product API](#cdiscount-product-api) | `/v2/cdiscount/product` | 200 | Returns a Cdiscount product page as JSON from its URL or sku |
+| [Cdiscount Product Offer API](#cdiscount-product-offer-api) | `/v2/cdiscount/product/offer` | 200 | Lists the seller offers of a Cdiscount offers page |
+| [Cdiscount Search API](#cdiscount-search-api) | `/v2/cdiscount/search` | 200 | Returns the products of a Cdiscount results page from its URL or a keyword, with price, seller, rating and pagination. |
 
 ## Table of contents
 
@@ -36,7 +36,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=cdiscount-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -50,7 +50,7 @@ pip install requests        # Python
 
 ## Cdiscount Product API
 
-Extract full product details from a Cdiscount product page, including price, seller, ratings, specifications, and offers.
+Returns a Cdiscount product page as JSON from its URL or sku: title, brand, EAN, price, seller, rating, images and other offers.
 
 `GET | POST https://api.piloterr.com/v2/cdiscount/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -58,9 +58,9 @@ Extract full product details from a Cdiscount product page, including price, sel
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Cdiscount product page URL, a `dp.aspx?sku=` URL, or the sku itself. |
-| `name` | string | — | Short product name used in the Cdiscount sku, such as geb. Sent with ean. |
-| `ean` | string | — | EAN barcode. With name, the scraper calls https://www.cdiscount.com/dp.aspx?sku={name}{ean}. |
+| `query` | string | ✅ | Cdiscount product page URL, a dp.aspx?sku= URL, or the sku itself. The sku is the short product name stuck to the EAN. Offer pages (mp-...) belong to Cdiscount Product Offer. |
+| `name` | string | — | Short product name used in the Cdiscount sku. Sent with ean. A full URL in query takes priority. |
+| `ean` | string | — | EAN barcode of the product. With name, it forms the sku of the page to read. |
 
 ### Python example
 
@@ -121,6 +121,9 @@ type CdiscountProduct = {
   multiple_offer_url?: string;
   multiple_offer_text?: string;
   multiple_offer_starting_price?: number;
+  specifications?: Record<string, unknown>;
+  breadcrumb?: Record<string, unknown>[];
+  category_id?: number;
 };
 
 const params = new URLSearchParams({
@@ -198,27 +201,27 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `ean` | string |  |
-| `url` | string |  |
-| `brand` | string |  |
-| `price` | number |  |
-| `title` | string |  |
-| `images` | string[] |  |
-| `rating` | integer |  |
-| `seller` | object |  |
+| `id` | string | Cdiscount product identifier. |
+| `ean` | string | EAN barcode of the product. |
+| `url` | string | URL of the page that was read. |
+| `brand` | string | Brand of the product. |
+| `price` | number | Price of the displayed offer. |
+| `title` | string | Product title. |
+| `images` | string[] | URLs of the large product images. |
+| `rating` | integer | Average customer rating. |
+| `seller` | object | Seller of the offer: name, id and, when given, rating, reviews_count and sales_count. |
 | `seller.id` | integer |  |
 | `seller.name` | string |  |
 | `seller.rating` | integer |  |
 | `seller.sales_count` | integer |  |
 | `seller.reviews_count` | integer |  |
-| `is_cdav` | boolean |  |
-| `currency` | string |  |
-| `offer_id` | integer |  |
-| `condition` | string |  |
-| `description` | string |  |
-| `is_available` | boolean |  |
-| `other_offers` | object |  |
+| `is_cdav` | boolean | True when the offer is part of Cdiscount à volonté. |
+| `currency` | string | Currency code of the price. |
+| `offer_id` | integer | Identifier of the displayed offer. |
+| `condition` | string | Condition of the item in French, such as Neuf. |
+| `description` | string | Product description text. |
+| `is_available` | boolean | True when the product can be ordered. |
+| `other_offers` | object | Offer counts and lowest new and used prices. |
 | `other_offers.total_offers` | integer |  |
 | `other_offers.lowest_price_new` | number |  |
 | `other_offers.new_offers_count` | integer |  |
@@ -226,7 +229,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Cdiscount Product Offer API
 
-Retrieve all marketplace seller offers for a Cdiscount product, including prices, seller ratings, shipping costs, and availability.
+Lists the seller offers of a Cdiscount offers page: price, condition, shipping cost, delivery and seller rating, to compare sellers.
 
 `GET | POST https://api.piloterr.com/v2/cdiscount/product/offer` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -234,7 +237,7 @@ Retrieve all marketplace seller offers for a Cdiscount product, including prices
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Cdiscount product offer page URL. Pass the `multiple_offer_url` value returned by the Cdiscount Product API. |
+| `query` | string | ✅ | URL of a Cdiscount offers page on www.cdiscount.com, of the form mp-id-ean.html. It is the page listing the other sellers of a product. A regular product page URL is rejected with 400. |
 
 ### Python example
 
@@ -352,7 +355,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Offers on the page, each with price, condition, shipping_cost, availability, delivery_time, shipping_country, shipped_by and seller (name, url, type, rating, sa |
 | `results[].price` | number |  |
 | `results[].seller` | object |  |
 | `results[].condition` | string |  |
@@ -364,7 +367,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Cdiscount Search API
 
-Extract product listings from Cdiscount search results or category pages for market intelligence and competitive analysis.
+Returns the products of a Cdiscount results page from its URL or a keyword, with price, seller, rating and pagination.
 
 `GET | POST https://api.piloterr.com/v2/cdiscount/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -372,7 +375,7 @@ Extract product listings from Cdiscount search results or category pages for mar
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Cdiscount search results page URL. Use any URL from a search or category browse on cdiscount.com. |
+| `query` | string | ✅ | A Cdiscount results page URL on www.cdiscount.com, or a plain keyword. A URL is read as it is, including the page it points to. A keyword opens the search results for that word. |
 
 ### Python example
 
@@ -554,7 +557,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Products on the page, each with id, url, title, price, original_price, currency, images, seller, rating and offer details. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].image` | string |  |
@@ -607,7 +610,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Cdiscount plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Cdiscount plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=cdiscount-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -623,7 +626,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/cdiscount/product` **200**, `/v2/cdiscount/product/offer` **200**, `/v2/cdiscount/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/cdiscount/product` **200**, `/v2/cdiscount/product/offer` **200**, `/v2/cdiscount/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=cdiscount-scraper) for plans.
 
 ### What data does the Cdiscount API return?
 
@@ -662,20 +665,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=cdiscount-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=cdiscount-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cdiscount-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cdiscount-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Cdiscount is a trademark of its respective owner. This repository is not affiliated with or endorsed by Cdiscount. Examples are released under the MIT license.</sub>
